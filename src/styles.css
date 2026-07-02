@@ -1,0 +1,239 @@
+:root {
+  color: #2f3540;
+  background: #f7f8fa;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button {
+  font: inherit;
+}
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px 16px;
+}
+
+.user-card {
+  width: min(100%, 760px);
+  min-height: 360px;
+  overflow: hidden;
+  border: 1px solid #d9dde3;
+  border-radius: 4px;
+  background: #fff;
+  box-shadow: 0 18px 50px rgb(24 31 44 / 12%);
+}
+
+.user-card__header {
+  position: relative;
+  height: 145px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f4f4f4;
+}
+
+.user-card__avatar-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: -58px;
+  display: grid;
+  width: 124px;
+  height: 124px;
+  place-items: center;
+  transform: translateX(-50%);
+  border: 1px solid #d6dce2;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgb(32 38 46 / 10%);
+}
+
+.user-card__avatar {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.user-card__avatar--placeholder {
+  background:
+    linear-gradient(90deg, transparent, rgb(255 255 255 / 55%), transparent),
+    #e6e9ed;
+  background-size: 220% 100%;
+  animation: shimmer 1.15s infinite linear;
+}
+
+.user-card__body {
+  display: grid;
+  min-height: 214px;
+  align-content: end;
+  justify-items: center;
+  padding: 76px 28px 32px;
+  text-align: center;
+}
+
+.user-card__label {
+  min-height: 22px;
+  margin: 0 0 6px;
+  color: #9ba1a9;
+  font-size: 18px;
+  line-height: 1.2;
+}
+
+.user-card__value {
+  width: 100%;
+  min-height: 48px;
+  margin: 0;
+  color: #29303a;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 500;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  animation: reveal-detail 180ms ease-out both;
+}
+
+.user-card__actions {
+  display: grid;
+  width: min(100%, 520px);
+  grid-template-columns: repeat(6, minmax(38px, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.user-card__icon-button {
+  position: relative;
+  display: grid;
+  height: 46px;
+  min-width: 38px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: #cfd3d8;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    transform 160ms ease;
+}
+
+.user-card__icon-button::before {
+  position: absolute;
+  top: -5px;
+  width: 38px;
+  height: 2px;
+  content: "";
+  transform: scaleX(0);
+  background: #86bd42;
+  transition: transform 160ms ease;
+}
+
+.user-card__icon-button:hover,
+.user-card__icon-button:focus-visible,
+.user-card__icon-button[aria-pressed="true"] {
+  color: #86bd42;
+  transform: translateY(-2px);
+}
+
+.user-card__icon-button[aria-pressed="true"]::before {
+  transform: scaleX(1);
+}
+
+.user-card__icon-button:focus-visible {
+  outline: 2px solid #86bd42;
+  outline-offset: 4px;
+}
+
+.user-card__icon-button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.user-card__icon-button svg {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+
+.user-card__feedback {
+  display: grid;
+  gap: 18px;
+  color: #5f6874;
+}
+
+.user-card__feedback p {
+  margin: 0;
+}
+
+.user-card__retry {
+  justify-self: center;
+  border: 0;
+  border-radius: 4px;
+  padding: 10px 16px;
+  background: #86bd42;
+  color: #fff;
+  cursor: pointer;
+}
+
+@keyframes reveal-detail {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .app-shell {
+    padding: 20px 12px;
+  }
+
+  .user-card {
+    min-height: 340px;
+  }
+
+  .user-card__body {
+    padding-inline: 18px;
+  }
+
+  .user-card__label {
+    font-size: 16px;
+  }
+
+  .user-card__value {
+    font-size: 28px;
+  }
+
+  .user-card__actions {
+    gap: 4px;
+  }
+
+  .user-card__icon-button svg {
+    width: 26px;
+    height: 26px;
+  }
+}
